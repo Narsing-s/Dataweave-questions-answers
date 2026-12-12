@@ -21,6 +21,6 @@ for (const key of ['dataweave-lab-academy-modules-v1','dataweave-lab-academy-sni
 }
 if (!js.includes('DataWeaveLearning.stats')) fail('Academy is not reading existing learning statistics');
 if (!html.includes('does not execute DataWeave')) fail('Runtime limitation is not disclosed');
-if (/\\beval\\s*\\(|new Function\\s*\\(/.test(js)) fail('Unsafe dynamic code execution detected');
+if (/\beval\s*\(|new Function\s*\(/.test(js)) fail('Unsafe dynamic code execution detected');
 if (process.exitCode) process.exit(process.exitCode);
 console.log('PASS: Academy assets, navigation, offline cache entries, namespaced storage, existing progress integration and runtime disclosure.');
