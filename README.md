@@ -1,7 +1,5 @@
 # DataWeave Lab — Questions, Answers & 10,000 Examples
 
-A practical, self-contained learning library for MuleSoft DataWeave developers built around one workflow:
-
 ## 📌 About this repository
 
 This repository is an open-source **MuleSoft DataWeave learning and practice platform** designed to help beginners, developers, interview candidates, and experienced MuleSoft engineers learn DataWeave through practical examples rather than theory alone.
@@ -122,6 +120,8 @@ Vercel's current workflow supports importing an existing Git repository from the
 1. DataWeave Fundamentals · 2. Variables and Expressions · 3. Strings · 4. Numbers · 5. Boolean Logic · 6. Arrays · 7. Objects · 8. `map` · 9. `mapObject` · 10. `filter` · 11. `filterObject` · 12. `reduce` · 13. `groupBy` · 14. `orderBy` · 15. `distinctBy` · 16. `pluck` · 17. `some` · 18. `every` · 19. `find` · 20. `findIndex` · 21. `flatten` · 22. `flatMap` · 23. `joinBy` · 24. `splitBy` · 25. `replace` · 26. Regular Expressions · 27. Dates · 28. DateTime · 29. Time · 30. Number Aggregation · 31. `if/else` · 32. `match` · 33. `default` · 34. Null Handling · 35. Type Coercion · 36. Functions · 37. Custom Functions · 38. Lambda Functions · 39. Variables and Scope · 40. Modules · 41. Selectors · 42. Conditional Selectors · 43. Dynamic Selectors · 44. XML Transformation · 45. JSON Transformation · 46. CSV Transformation · 47. Java/Java-like Data · 48. Error Handling · 49. Real-world API Transformations · 50. MuleSoft Interview Questions · 51. Scenario-based Questions · 52. Debugging Questions · 53. Output-prediction Questions · 54. Easy Coding Problems · 55. Medium Coding Problems · 56. Advanced Coding Problems · 57. Production-style Transformations · 58. Performance/Optimization · 59. DataWeave 2.x Interview Questions · 60. Certification-style Practice Questions.
 
 ## 🌐 Interactive learning site
+
+> **Security and data note:** Login and learning progress are browser-local demo features. They are not production authentication, do not sync across devices, and should not be used for sensitive information. See [Account Security](./docs/ACCOUNT-SECURITY.md) and the [Repository Review](./docs/REPOSITORY-REVIEW.md).
 
 Open `index.html` for the account page, then continue to **Explorer** after authentication.
 
