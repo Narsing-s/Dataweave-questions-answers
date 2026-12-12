@@ -125,6 +125,15 @@ The authenticated Explorer now links to a separate [Academy Studio](./academy.ht
 
 **Runtime honesty:** the Studio does not compile or execute DataWeave. Validate generated transformations in a compatible MuleSoft/DataWeave runtime before using them in a project. See [the Academy roadmap](./docs/ACADEMY-ROADMAP.md) for the phased plan covering runtime isolation, adaptive learning, AI-provider integration, production labs, and community features.
 
+## 🧪 Runtime Workbench and Production Labs
+
+- [Runtime Workbench](./runtime-lab.html) prepares a DataWeave script and JSON input for execution with the official [DataWeave CLI](https://github.com/mulesoft/data-weave-cli). It exports the `.dwl` and payload files and generates OS-specific terminal commands. Execution happens locally on the learner's machine; the hosted static page does not execute native code.
+- [Production Labs](./labs.html) provides realistic integration incident diagnosis exercises and a configurable transformation test matrix that can be exported as JSON.
+- The official CLI is a separate local installation. Follow its release and installation instructions, and verify production mappings against the exact DataWeave version bundled with your Mule Runtime. The CLI's BSD-3-Clause license and current release assets are published in its official repository.
+- These tools do not upload transformation code or payloads to a DataWeave Lab server. Do not use real customer data or secrets in public/demo environments.
+
+**Execution status:** the Runtime Workbench generates local CLI commands; it is not a hosted execution service. The incident labs are learning simulations, and the test matrix is a checklist generator—not an MUnit runner.
+
 ## 🌐 Interactive learning site
 
 > **Security and data note:** Login and learning progress are browser-local demo features. They are not production authentication, do not sync across devices, and should not be used for sensitive information. See [Account Security](./docs/ACCOUNT-SECURITY.md) and the [Repository Review](./docs/REPOSITORY-REVIEW.md).
