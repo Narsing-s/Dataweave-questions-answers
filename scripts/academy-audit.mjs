@@ -19,7 +19,7 @@ for (const feature of ['Transformation Studio','Visual field mapper','DataWeave 
 for (const key of ['dataweave-lab-academy-modules-v1','dataweave-lab-academy-snippets-v1']) {
   if (!js.includes(key)) fail('Missing versioned Academy storage key: ' + key);
 }
-if (!js.includes('DataWeaveLearning.stats')) fail('Academy is not reading existing learning statistics');
+if (!js.includes('DataWeaveLearning?.stats')) fail('Academy is not reading existing learning statistics');
 if (!html.includes('does not execute DataWeave')) fail('Runtime limitation is not disclosed');
 if (/\beval\s*\(|new Function\s*\(/.test(js)) fail('Unsafe dynamic code execution detected');
 if (process.exitCode) process.exit(process.exitCode);
