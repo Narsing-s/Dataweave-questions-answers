@@ -1,0 +1,42 @@
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const MODULES=[
+ ['Fundamentals and syntax','Directives, payload, variables, types and expressions.','EASY'],
+ ['Arrays and objects','Selectors, map, mapObject, filter and pluck.','EASY'],
+ ['Functions and modules','Reusable functions, lambdas, scope and imports.','MEDIUM'],
+ ['Nulls and error handling','Defaults, pattern matching, try/catch and edge cases.','MEDIUM'],
+ ['Dates and formats','DateTime, CSV, XML, JSON and coercion.','MEDIUM'],
+ ['Advanced transformations','reduce, groupBy, flatten, recursion and nested data.','ADVANCED'],
+ ['Production engineering','Performance, streaming, large payloads and defensive design.','ADVANCED'],
+ ['Integration scenarios','API-led transformations, canonical models and troubleshooting.','ADVANCED']
+];
+const MODULE_KEY='dataweave-lab-academy-modules-v1',SNIP_KEY='dataweave-lab-academy-snippets-v1';
+let mappings=[{source:'customer.firstName',target:'firstName'},{source:'customer.lastName',target:'lastName'},{source:'customer.active',target:'isActive'}];
+function read(key,fallback){try{const x=JSON.parse(localStorage.getItem(key)||'null');return x??fallback}catch(_){return fallback}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(el,message){el.textContent=message}
+function auth(){if(!window.DataWeaveAuth)return false;const user=DataWeaveAuth.getUser();if(!user){location.replace('index.html');return false} $('learner').textContent=user.name||'Learner';$('logout').addEventListener('click',()=>DataWeaveAuth.logout());return true}
+function renderStats(){const s=window.DataWeaveLearning?.stats?.()||{};$('completed').textContent=s.completed||0;$('bookmarks').textContent=s.bookmarks||0;$('streak').textContent=s.streak||0}
+function renderModules(){const done=read(MODULE_KEY,[]);$('modules').textContent=done.length+'/8';$('moduleList').innerHTML=MODULES.map((m,i)=>'<label class="module"><input type="checkbox" data-module="'+i+'" '+(done.includes(i)?'checked':'')+'><span><strong>'+esc(m[0])+'</strong><small>'+esc(m[1])+' · '+m[2]+'</small></span></label>').join('');$('moduleList').querySelectorAll('[data-module]').forEach(box=>box.addEventListener('change',()=>{let next=read(MODULE_KEY,[]);const i=Number(box.dataset.module);next=box.checked?[...new Set([...next,i])]:next.filter(x=>x!==i);if(!write(MODULE_KEY,next)){box.checked=!box.checked;return}renderModules()}))}
+function renderSnippets(){const snippets=read(SNIP_KEY,[]);$('snippetList').innerHTML=snippets.length?snippets.map((s,i)=>'<div class="snippet-item"><span>'+esc(s.name)+' <small class="muted">'+new Date(s.savedAt).toLocaleDateString()+'</small></span><span><button class="button" data-load="'+i+'">Load</button> <button class="button" data-delete="'+i+'">Delete</button></span></div>').join(''):'<p class="muted">No saved snippets yet. Save a useful draft to keep it on this device.</p>';$('snippetList').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{$('dwCode').value=snippets[Number(b.dataset.load)].code;toast($('runtimeNote'),'Snippet loaded. Run it in a real DataWeave runtime to verify.')});$('snippetList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const all=read(SNIP_KEY,[]);all.splice(Number(b.dataset.delete),1);write(SNIP_KEY,all);renderSnippets()})}
+function renderMappings(){ $('mappingRows').innerHTML=mappings.map((m,i)=>'<div class="mapping-row"><input aria-label="Source path '+(i+1)+'" data-source="'+i+'" value="'+esc(m.source)+'" placeholder="source.path"><input aria-label="Target field '+(i+1)+'" data-target="'+i+'" value="'+esc(m.target)+'" placeholder="targetField"><button class="button" data-remove="'+i+'" aria-label="Remove mapping '+(i+1)+'">Remove</button></div>').join('');$('mappingRows').querySelectorAll('[data-source]').forEach(el=>el.oninput=()=>mappings[Number(el.dataset.source)].source=el.value);$('mappingRows').querySelectorAll('[data-target]').forEach(el=>el.oninput=()=>mappings[Number(el.dataset.target)].target=el.value);$('mappingRows').querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{mappings.splice(Number(el.dataset.remove),1);renderMappings()})}
+function validateJson(){try{const value=JSON.parse($('payload').value);$('payloadPreview').textContent=JSON.stringify(value,null,2);toast($('jsonStatus'),'Valid JSON. This validates the payload only; it does not execute DataWeave.');$('jsonStatus').style.borderColor='var(--accent)'}catch(e){$('payloadPreview').textContent='';toast($('jsonStatus'),'Invalid JSON: '+e.message);$('jsonStatus').style.borderColor='#e58b8b'}}
+function formatDraft(){const lines=$('dwCode').value.split('\n').map(x=>x.replace(/[ \t]+$/,''));$('dwCode').value=lines.join('\n').trim()+'\n';toast($('runtimeNote'),'Whitespace cleaned. This is not a DataWeave compiler or formatter.')}
+async function copyCode(){try{await navigator.clipboard.writeText($('dwCode').value);toast($('runtimeNote'),'Code copied. Remember to verify it with a DataWeave runtime.')}catch(_){$('dwCode').select();toast($('runtimeNote'),'Select the code and copy it manually.')}}
+function saveSnippet(){const name=prompt('Give this snippet a short name:');if(!name?.trim())return;const all=read(SNIP_KEY,[]);all.unshift({name:name.trim().slice(0,70),code:$('dwCode').value,savedAt:new Date().toISOString()});if(!write(SNIP_KEY,all.slice(0,30))){toast($('runtimeNote'),'Could not save. Browser storage may be full or disabled.');return}renderSnippets();toast($('runtimeNote'),'Snippet saved in this browser only.')}
+function download(){const blob=new Blob([$('dwCode').value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dataweave-draft.dwl';a.click();URL.revokeObjectURL(url)}
+function generate(){const valid=mappings.filter(m=>m.source.trim()&&m.target.trim());if(!valid.length){toast($('mappingStatus'),'Add at least one source path and target field.');return}const identifiers=valid.map(m=>m.target.trim());if(identifiers.some(x=>!/^[$A-Za-z_][$\w]*$/.test(x))||new Set(identifiers).size!==identifiers.length){toast($('mappingStatus'),'Target names must be unique DataWeave identifiers (letters, digits and underscores; cannot start with a digit).');return}if(valid.some(m=>!/^[$A-Za-z_][$\w]*(\.[$A-Za-z_][$\w]*)*$/.test(m.source.trim()))){toast($('mappingStatus'),'Use simple dot paths such as customer.firstName. Complex selectors need manual editing.');return}const body=valid.map(m=>'  '+m.target.trim()+': payload.'+m.source.trim()).join(',\n');$('dwCode').value='%dw 2.0\noutput application/json\n---\n{\n'+body+'\n}\n';toast($('mappingStatus'),'Draft generated in the editor. Check payload paths and run it in a real DataWeave runtime.');$('dwCode').focus()}
+function resetMappings(){mappings=[{source:'customer.firstName',target:'firstName'},{source:'customer.lastName',target:'lastName'},{source:'customer.active',target:'isActive'}];renderMappings();toast($('mappingStatus'),'Example mappings restored.')}
+function challenge(){document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);toast($('challengeFeedback'),b.dataset.answer==='both'?'Correct. map transforms array elements; mapObject transforms object key-value pairs.':'Not quite. map is for arrays and mapObject is for objects. Try again after reviewing those functions.');});}
+if(!auth())return;
+renderStats();renderModules();renderSnippets();renderMappings();challenge();
+$('validateJson').onclick=validateJson;
+$('samplePayload').onclick=()=>{$('payload').value=JSON.stringify({order:{id:'ORD-1001',items:[{sku:'A-10',quantity:2,price:125.5}],currency:'INR'}},null,2);validateJson()};
+$('formatCode').onclick=formatDraft;$('copyCode').onclick=copyCode;$('saveSnippet').onclick=saveSnippet;$('downloadCode').onclick=download;
+$('addMapping').onclick=()=>{mappings.push({source:'',target:''});renderMappings()};
+$('generateMapping').onclick=generate;$('resetMapping').onclick=resetMappings;
+validateJson();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+})();

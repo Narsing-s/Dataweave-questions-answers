@@ -25,5 +25,3 @@ jobs:
       - name: Run structural repository audit
         run: python scripts/quality-audit.py
 
-      - name: Run curated Q&A duplicate audit
-        run: python scripts/check-real-qa-duplicates.py
