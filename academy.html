@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><meta name="description" content="DataWeave Academy: offline-first learning studio, transformation mapper, snippets and skill progress.">
+<title>DataWeave Lab — Academy Studio</title>
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="explorer.html">DataWeave<span>Lab</span></a><nav><a href="explorer.html">Explorer</a><a href="practice-bank.html">Practice Bank</a><a href="assistant.html">Assistant</a><span id="learner" class="learner">Learner</span><button id="logout" class="button quiet">Logout</button></nav></header>
+<main class="shell">
+<section class="hero"><p class="eyebrow">ACADEMY · PHASE 1</p><h1>Build your DataWeave skills.</h1><p>Practice transformations, map source fields to target fields, save reusable snippets and track your learning — with no paid services.</p><div class="hero-actions"><a class="button primary" href="#studio">Open Studio</a><a class="button" href="#path">Learning path</a></div></section>
+<section class="metrics" aria-label="Learning summary"><article class="metric"><strong id="completed">0</strong><span>Questions completed</span></article><article class="metric"><strong id="bookmarks">0</strong><span>Saved questions</span></article><article class="metric"><strong id="streak">0</strong><span>Day streak</span></article><article class="metric"><strong id="modules">0/8</strong><span>Academy modules</span></article></section>
+<section id="studio" class="panel"><div class="section-head"><div><p class="eyebrow">WORKSPACE</p><h2>Transformation Studio</h2><p class="muted">Draft DataWeave, validate JSON payloads and keep useful snippets in this browser.</p></div><span class="status">Local-first</span></div>
+<div class="studio-grid"><div class="editor-column"><label for="dwCode">DataWeave editor</label><textarea id="dwCode" spellcheck="false" aria-describedby="runtimeNote">%dw 2.0
+output application/json
+---
+payload</textarea><div class="toolbar"><button id="formatCode" class="button">Format draft</button><button id="copyCode" class="button">Copy code</button><button id="saveSnippet" class="button primary">Save snippet</button><button id="downloadCode" class="button">Download .dwl</button></div><p id="runtimeNote" class="notice">Draft workspace only: this static page does not execute DataWeave. Use a real MuleSoft/DataWeave runtime to verify transformations.</p><div id="snippetList" class="snippet-list" aria-live="polite"></div></div>
+<div class="payload-column"><label for="payload">Input payload (JSON)</label><textarea id="payload" spellcheck="false">{
+  "customer": {
+    "firstName": "Asha",
+    "lastName": "Rao",
+    "active": true
+  }
+}</textarea><div class="toolbar"><button id="validateJson" class="button">Validate JSON</button><button id="samplePayload" class="button">Load sample</button></div><p id="jsonStatus" class="notice" role="status">JSON validation has not run yet.</p><label for="payloadPreview">Parsed payload preview</label><pre id="payloadPreview" class="preview">Run JSON validation to inspect the payload.</pre></div></div>
+</section>
+<section class="panel" id="mapper"><div class="section-head"><div><p class="eyebrow">SIGNATURE TOOL</p><h2>Visual field mapper</h2><p class="muted">Create a simple object-to-object mapping and generate a DataWeave draft.</p></div></div><div class="mapper-intro"><p>Source path is relative to <code>payload</code>. Target names become output object keys.</p><button id="addMapping" class="button">+ Add mapping</button></div><div id="mappingRows" class="mapping-rows"></div><div class="toolbar"><button id="generateMapping" class="button primary">Generate DataWeave draft</button><button id="resetMapping" class="button">Reset mappings</button></div><p id="mappingStatus" class="notice" role="status">Generated code is a starting point; verify selectors and output against your actual payload.</p></section>
+<section id="path" class="panel"><div class="section-head"><div><p class="eyebrow">PERSONALIZED CURRICULUM</p><h2>DataWeave learning path</h2><p class="muted">Mark modules complete as you study. Your module checklist stays on this browser.</p></div></div><div id="moduleList" class="module-list"></div></section>
+<section class="panel challenge-panel"><div><p class="eyebrow">DAILY THINKING</p><h2>Quick concept check</h2><p id="challengeQuestion">What is the main difference between map and mapObject?</p><div id="challengeChoices" class="choices"><button class="choice" data-answer="array">map transforms each item in an array</button><button class="choice" data-answer="object">mapObject transforms key-value pairs in an object</button><button class="choice" data-answer="both">Both statements describe their respective functions</button></div><p id="challengeFeedback" class="notice" role="status">Choose the most accurate answer.</p></div></section>
+<footer class="footer">DataWeave Lab Academy · Free, browser-local learning tools · No server-side account or cloud sync is provided by this module.</footer>
+</main>
+<script src="auth.js"></script><script src="learning.js"></script><script src="academy.js"></script>
+</body></html>
