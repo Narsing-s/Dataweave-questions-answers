@@ -138,6 +138,10 @@ The authenticated Explorer now links to a separate [Academy Studio](./academy.ht
 
 [DataWeave Intelligence Studio](./intelligence.html) adds three browser-local engineering tools: a heuristic code reviewer for common risk patterns, a JSON sample schema drift detector, and a line-oriented transformation diff. The tools process pasted source and sample payloads locally and provide downloadable reports. They are not a DataWeave compiler, AST-aware semantic analyzer, schema registry, or runtime test harness; verify every transformation with the DataWeave CLI or the Mule Runtime version used by your application. No AI API, backend, paid service, or data upload is required.
 
+## 🧰 Advanced Developer Workbench
+
+[Advanced Workbench](./advanced-studio.html) adds three local-first engineering tools: a constrained visual mapping tracer for JSON payload paths and simple literals/defaults, a JSON-form OpenAPI/JSON Schema contract comparison tool, and an MUnit XML suite scaffold/test checklist generator. The mapping tracer is **not a DataWeave interpreter**; the contract tool does not parse YAML or full RAML and is not a complete OpenAPI validator; generated MUnit XML contains project-specific TODO placeholders and must be adapted and run against the target Mule/MUnit version. No code or payload is uploaded, and no paid service or dependency is required.
+
 ## 🌐 Interactive learning site
 
 > **Security and data note:** Login and learning progress are browser-local demo features. They are not production authentication, do not sync across devices, and should not be used for sensitive information. See [Account Security](./docs/ACCOUNT-SECURITY.md) and the [Repository Review](./docs/REPOSITORY-REVIEW.md).
