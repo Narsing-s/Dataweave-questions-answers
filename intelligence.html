@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Local-first DataWeave code checks, transformation comparison and JSON schema drift analysis."><title>DataWeave Lab — Intelligence Studio</title><link rel="stylesheet" href="academy.css"><link rel="stylesheet" href="intelligence.css"></head>
+<body><header class="topbar"><a class="brand" href="explorer.html">DataWeave<span>Lab</span></a><nav><a href="academy.html">Academy</a><a href="runtime-lab.html">Runtime</a><a href="labs.html">Production Labs</a><a href="explorer.html">Explorer</a></nav></header>
+<main class="shell"><section class="hero"><p class="eyebrow">DEVELOPER INTELLIGENCE · PHASE 3</p><h1>Inspect changes before they reach production.</h1><p>Three privacy-first tools for DataWeave developers: heuristic code review, transformation diffing and JSON contract drift detection. Everything runs in this browser; nothing is uploaded.</p><div class="hero-actions"><a class="button primary" href="#code-review">Code Intelligence</a><a class="button" href="#schema-drift">Schema Drift</a><a class="button" href="#diff">Transformation Diff</a></div></section>
+<section class="panel" id="code-review"><div class="section-head"><div><p class="eyebrow">STATIC REVIEW</p><h2>DataWeave Code Intelligence</h2><p class="muted">Find common risk patterns and readability issues. This is a heuristic reviewer, not a DataWeave parser or compiler.</p></div><span class="status">Browser-local</span></div><label for="dwSource">DataWeave source</label><textarea id="dwSource" class="intel-editor" spellcheck="false">%dw 2.0
+output application/json
+var active = payload.customer.active
+---
+{
+  name: payload.customer.name,
+  email: payload.customer.email,
+  active: active
+}</textarea><div class="toolbar"><button class="button primary" id="analyzeCode">Analyze code</button><button class="button" id="loadRisky">Load review example</button><button class="button" id="clearCode">Clear</button></div><p id="codeSummary" class="notice" role="status">Run analysis to inspect common DataWeave risks.</p><div id="codeFindings" class="finding-list" aria-live="polite"></div></section>
+<section class="panel" id="schema-drift"><div class="section-head"><div><p class="eyebrow">CONTRACT COMPATIBILITY</p><h2>Schema Drift Detector</h2><p class="muted">Compare two JSON samples or JSON Schema documents. Detect added/removed paths and likely type changes.</p></div></div><div class="studio-grid"><div><label for="schemaBefore">Baseline JSON</label><textarea id="schemaBefore" class="intel-editor">{"customer":{"id":1001,"email":"asha@example.com","active":true},"items":[{"sku":"A-10","quantity":2}]}</textarea></div><div><label for="schemaAfter">New JSON</label><textarea id="schemaAfter" class="intel-editor">{"customer":{"id":"1001","email":"asha@example.com","status":"ACTIVE"},"items":[{"sku":"A-10","quantity":"2"}],"source":"mobile"}</textarea></div></div><div class="toolbar"><button class="button primary" id="compareSchema">Detect schema drift</button><button class="button" id="swapSchema">Swap samples</button><button class="button" id="downloadDrift">Download report</button></div><p id="schemaSummary" class="notice" role="status">Paste baseline and new JSON samples, then compare.</p><div id="schemaFindings" class="finding-list" aria-live="polite"></div></section>
+<section class="panel" id="diff"><div class="section-head"><div><p class="eyebrow">TRANSFORMATION REVIEW</p><h2>Transformation Diff Engine</h2><p class="muted">Compare two DataWeave drafts line by line, with whitespace-insensitive mode and a clear change summary.</p></div></div><div class="studio-grid"><div><label for="diffOld">Original transformation</label><textarea id="diffOld" class="intel-editor">%dw 2.0
+output application/json
+---
+{
+  name: payload.name,
+  active: payload.active default false
+}</textarea></div><div><label for="diffNew">Updated transformation</label><textarea id="diffNew" class="intel-editor">%dw 2.0
+output application/json
+---
+{
+  fullName: payload.firstName ++ " " ++ payload.lastName,
+  active: payload.active default false,
+  source: "portal"
+}</textarea></div></div><label class="inline-check"><input type="checkbox" id="ignoreWhitespace" checked> Ignore leading/trailing whitespace</label><div class="toolbar"><button class="button primary" id="runDiff">Compare transformations</button><button class="button" id="downloadDiff">Download diff</button></div><p id="diffSummary" class="notice" role="status">Compare two versions to see changed lines.</p><pre id="diffOutput" class="diff-output" aria-live="polite">No comparison run yet.</pre></section>
+<footer class="footer">Intelligence Studio · Static heuristics only · Local processing · No account, API key or paid service required.</footer></main><script src="intelligence.js"></script></body></html>

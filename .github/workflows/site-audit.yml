@@ -18,9 +18,12 @@ jobs:
           node --check academy.js
           node --check runtime-lab.js
           node --check labs.js
+          node --check intelligence.js
       - name: Run Academy contract audit
         run: node scripts/academy-audit.mjs
       - name: Run advanced lab contract audit
         run: node scripts/labs-audit.mjs
+      - name: Run Intelligence Studio contract audit
+        run: node scripts/intelligence-audit.mjs
       - name: Run repository audit
         run: npm run audit
