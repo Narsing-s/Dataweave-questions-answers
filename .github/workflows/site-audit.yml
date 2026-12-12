@@ -13,9 +13,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check Academy JavaScript syntax
-        run: node --check academy.js
+      - name: Check Academy and lab JavaScript syntax
+        run: |
+          node --check academy.js
+          node --check runtime-lab.js
+          node --check labs.js
       - name: Run Academy contract audit
         run: node scripts/academy-audit.mjs
+      - name: Run advanced lab contract audit
+        run: node scripts/labs-audit.mjs
       - name: Run repository audit
         run: npm run audit
